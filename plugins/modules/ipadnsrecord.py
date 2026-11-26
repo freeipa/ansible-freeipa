@@ -1286,7 +1286,7 @@ def find_dnsrecord(module, dnszone, name):
 def check_parameters(module, state, zone_name, record):
     """Check if parameters are correct."""
     if zone_name is None:
-        module.fail_json(msg="Msssing required argument: zone_name")
+        module.fail_json(msg="Missing required argument: zone_name")
 
     record_type = record.get('record_type', None)
     record_value = record.get('record_value', None)
@@ -1626,7 +1626,7 @@ def main():
             commands, exception_handler=exception_handler)
 
     # Done
-    ansible_module.exit_json(changed=changed, host=exit_args)
+    ansible_module.exit_json(changed=changed, **exit_args)
 
 
 if __name__ == "__main__":
