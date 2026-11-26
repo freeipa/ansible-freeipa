@@ -482,19 +482,22 @@ def check_parameters(  # pylint: disable=unused-argument
             invalid.extend(['description', 'vault_type'])
 
     elif state == "absent":
-        invalid = ['description', 'salt', 'vault_type', 'private_key',
-                   'private_key_file', 'datafile_in', 'datafile_out',
-                   'vault_data', 'new_password', 'new_password_file']
+        invalid = ['description', 'vault_salt', 'vault_type',
+                   'vault_private_key', 'vault_private_key_file',
+                   'datafile_in', 'datafile_out', 'vault_data',
+                   'new_password', 'new_password_file']
 
         if action == "vault":
             invalid.extend(['users', 'groups', 'services', 'owners',
-                            'ownergroups', 'ownerservices', 'password',
-                            'password_file', 'public_key', 'public_key_file'])
+                            'ownergroups', 'ownerservices', 'vault_password',
+                            'vault_password_file', 'vault_public_key',
+                            'vault_public_key_file'])
 
     elif state == "retrieved":
-        invalid = ['description', 'salt', 'datafile_in', 'users', 'groups',
-                   'owners', 'ownergroups', 'public_key', 'public_key_file',
-                   'vault_data', 'new_password', 'new_password_file']
+        invalid = ['description', 'vault_salt', 'datafile_in', 'users',
+                   'groups', 'owners', 'ownergroups', 'vault_public_key',
+                   'vault_public_key_file', 'vault_data', 'new_password',
+                   'new_password_file']
         if action == 'member':
             module.fail_json(
                 msg="State `retrieved` do not support action `member`.")
