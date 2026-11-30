@@ -513,10 +513,7 @@ def main():
             ansible_module.fail_json(
                 msg="Required 'csr' or 'csr_file' with 'state: requested'.")
     else:
-        invalid = [
-            "csr", "principal", "add_principal", "profile"
-            "certificate_out"
-        ]
+        invalid = ["csr", "principal", "add_principal", "profile_id"]
         if state in ["released", "held"]:
             invalid.extend(["revocation_reason", "certificate_out", "chain"])
         if state == "retrieved":
