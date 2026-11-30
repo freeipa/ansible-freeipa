@@ -81,7 +81,7 @@ EXAMPLES = '''
   - name: create key TestKey
     ipaautomountkey:
       ipaadmin_password: SomeADMINpassword
-      locationcn: TestLocation
+      location: TestLocation
       mapname: TestMap
       key: TestKey
       info: 192.168.122.1:/exports
@@ -131,10 +131,10 @@ class AutomountKey(IPAAnsibleModule):
             if not self.params_get("info"):
                 self.fail_json(msg="Value required for argument 'info'")
 
-        if state == "rename":
+        if state == "renamed":
             invalid = ["info"]
             if not self.params_get("rename"):
-                self.fail_json(msg="Value required for argument 'renamed'")
+                self.fail_json(msg="Value required for argument 'rename'")
 
         if state == "absent":
             invalid = ["info", "rename"]
