@@ -504,7 +504,10 @@ class DNSZoneModule(IPAAnsibleModule):
 
                 # Permissions must be set on existing zones.
                 if self.ipa_params.permission is not None:
-                    is_managed = zone.get("managedby")
+                    # zone is None if the zone is created in this run
+                    is_managed = None
+                    if zone is not None:
+                        is_managed = zone.get("managedby")
                     if self.ipa_params.permission and not is_managed:
                         self.commands.append(
                             (zone_name, "dnszone_add_permission", {}))
