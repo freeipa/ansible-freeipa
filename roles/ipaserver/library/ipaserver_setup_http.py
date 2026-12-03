@@ -191,6 +191,11 @@ options:
     type: list
     elements: str
     required: no
+  _pkinit_pkcs12_info:
+    description: The installer _pkinit_pkcs12_info setting
+    type: list
+    elements: str
+    required: no
 author:
     - Thomas Woerner (@t-woerner)
 '''
@@ -262,6 +267,8 @@ def main():
                                      elements='str'),
             _http_pkcs12_info=dict(required=False, type='list',
                                    elements='str'),
+            _pkinit_pkcs12_info=dict(required=False, type='list',
+                                     elements='str'),
         ),
     )
 
@@ -317,6 +324,8 @@ def main():
         '_dirsrv_pkcs12_info')
     options._http_pkcs12_info = ansible_module.params.get(
         '_http_pkcs12_info')
+    options._pkinit_pkcs12_info = ansible_module.params.get(
+        '_pkinit_pkcs12_info')
 
     # init ##################################################################
 
@@ -340,6 +349,7 @@ def main():
         krb.init_info(options.realm_name, options.host_name,
                       setup_pkinit=not options.no_pkinit,
                       subject_base=options.subject_base)
+        krb.pkcs12_info = options._pkinit_pkcs12_info
 
     # setup HTTP ############################################################
 
