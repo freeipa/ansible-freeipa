@@ -151,7 +151,7 @@
       msg: "Query result {{ result['group'] }} is incomplete"
     when: ("cn=testgroup1,cn=groups,cn=accounts,dc=" not in result.group.dn or
            result.group.gid < 1 or
-           result.group.ipauniqueid|length != 36 or
+           result.group.ipauniqueid | length != 36 or
            result.group.name != "testgroup1" or
            "objectclass" not in result.group)
 
@@ -181,7 +181,7 @@
     when: ("testgroup1" not in result.group or
            result.group.testgroup1.gid < 1 or
            result.group.testgroup1.name != "testgroup1" or
-           result.group.testgroup1.user|length != 1 or
+           result.group.testgroup1.user | length != 1 or
            "testuser1" not in result.group.testgroup1.user)
 
   - name: Fail on missing "testgroup2" information in query result
@@ -190,7 +190,7 @@
     when: ("testgroup2" not in result.group or
            result.group.testgroup2.gid < 1 or
            result.group.testgroup2.name != "testgroup2" or
-           result.group.testgroup2.user|length != 2 or
+           result.group.testgroup2.user | length != 2 or
            "testuser2" not in result.group.testgroup2.user or
            "testuser3" not in result.group.testgroup2.user)
 

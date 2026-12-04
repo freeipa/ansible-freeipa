@@ -1,7 +1,7 @@
 ---
 repos:
 - repo: https://github.com/ansible/ansible-lint.git
-  rev: v26.4.0
+  rev: v26.11.1
   hooks:
   - id: ansible-lint
     always_run: false
@@ -25,11 +25,11 @@ repos:
   - id: yamllint
     files: \.(yaml|yml)$
 - repo: https://github.com/pycqa/flake8
-  rev: 7.3.0
+  rev: 7.5.0
   hooks:
   - id: flake8
 - repo: https://github.com/pycqa/pylint
-  rev: v4.0.6
+  rev: v4.1.5
   hooks:
   - id: pylint
     args:
