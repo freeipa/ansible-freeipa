@@ -484,6 +484,14 @@ def service_show(module, name):
         if certs is not None:
             _result["usercertificate"] = [
                 encode_certificate(cert) for cert in certs]
+        # Principals are returned as ipapython.kerberos.Principal, convert
+        # to string for comparison.
+        principals = _result.get("krbprincipalname")
+        if principals is not None and isinstance(principals, (list, tuple)):
+            _result["krbprincipalname"] = [
+                to_text(x) for x in principals
+            ]
+
     return _result
 
 

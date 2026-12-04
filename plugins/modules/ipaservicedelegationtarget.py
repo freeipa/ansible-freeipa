@@ -106,7 +106,7 @@ RETURN = """
 
 from ansible.module_utils.ansible_freeipa_module import \
     IPAAnsibleModule, gen_add_del_lists, gen_add_list, gen_intersection_list, \
-    servicedelegation_normalize_principals, ipalib_errors
+    servicedelegation_normalize_principals, ipalib_errors, to_text
 from ansible.module_utils import six
 
 if six.PY3:
@@ -117,11 +117,21 @@ def find_servicedelegationtarget(module, name):
     """Find if a servicedelegationtarget with the given name already exist."""
     try:
         _result = module.ipa_command("servicedelegationtarget_show", name,
-                                     {"all": True})
+                                     {"all": True}).get("result")
     except ipalib_errors.NotFound:
         # An exception is raised if servicedelegationtarget name is not found.
         return None
-    return _result["result"]
+
+    if _result is not None:
+        # Principals are returned as ipapython.kerberos.Principal, convert
+        # to string for comparison.
+        principals = _result.get("memberprincipal")
+        if principals is not None and isinstance(principals, (list, tuple)):
+            _result["memberprincipal"] = [
+                to_text(x) for x in principals
+            ]
+
+    return _result
 
 
 def main():

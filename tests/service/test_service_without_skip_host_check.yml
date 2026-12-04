@@ -95,8 +95,7 @@
         - host/test.example.com
       action: member
     register: result
-    failed_when:
-      result.changed or (result.failed and "already contains one or more values" not in result.msg)
+    failed_when: result.changed or result.failed
 
   - name: Principal host/test.example.com absent in service.
     ipaservice:
@@ -118,8 +117,7 @@
       action: member
       state: absent
     register: result
-    failed_when:
-      result.changed or (result.failed and "does not contain 'one or more values to remove'" not in result.msg)
+    failed_when: result.changed or result.failed
 
   - name: Ensure host can manage service.
     ipaservice:
