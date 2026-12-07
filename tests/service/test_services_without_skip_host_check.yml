@@ -78,7 +78,7 @@
       ipaservice:
         ipaadmin_password: SomeADMINpassword
       register: result
-      failed_when: result.changed or not result.failed or "one of the following is required" not in result.msg
+      failed_when: result.changed or not result.failed or "At least one name or services is required" not in result.msg
 
     - name: Name is absent
       ipaservice:

@@ -837,6 +837,10 @@ def main():
             ansible_module, state, action,
             IPAAnsibleModule.extract_params(ansible_module, PARAM_MAPPING))
 
+    if state == "present" and (names is not None and len(names) != 1):
+        ansible_module.fail_json(
+            msg="Only one service can be added at a time using 'name'.")
+
     # Use services if names is None
     if services is not None:
         names = services
