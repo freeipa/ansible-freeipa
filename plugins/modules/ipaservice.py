@@ -484,6 +484,14 @@ def service_show(module, name):
         if certs is not None:
             _result["usercertificate"] = [
                 encode_certificate(cert) for cert in certs]
+        # Principals are returned as ipapython.kerberos.Principal, convert
+        # to string for comparison.
+        principals = _result.get("krbprincipalname")
+        if principals is not None and isinstance(principals, (list, tuple)):
+            _result["krbprincipalname"] = [
+                to_text(x) for x in principals
+            ]
+
     return _result
 
 
@@ -828,6 +836,10 @@ def main():
         check_parameters(
             ansible_module, state, action,
             IPAAnsibleModule.extract_params(ansible_module, PARAM_MAPPING))
+
+    if state == "present" and (names is not None and len(names) != 1):
+        ansible_module.fail_json(
+            msg="Only one service can be added at a time using 'name'.")
 
     # Use services if names is None
     if services is not None:
